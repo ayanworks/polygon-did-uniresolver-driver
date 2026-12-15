@@ -1,19 +1,18 @@
-FROM node:18-alpine
+FROM oven/bun:1.4.4-alpine
 
 # Create Directory for the Container
 WORKDIR /usr/src/app
 
-# Only copy the package.json and yarn.lock to work directory
-COPY package.json .
-COPY yarn.lock .
+# Only copy the package manifest and lockfile to work directory
+COPY package.json bun.lock ./
 
 # Install all Packages
-RUN yarn install
+RUN bun install --frozen-lockfile
 
 # Copy all other source code to work directory
 ADD . /usr/src/app
-RUN yarn build
+RUN bun run build
 
 EXPOSE 8080
 
-CMD [ "yarn", "start" ]
+CMD [ "bun", "run", "start" ]
